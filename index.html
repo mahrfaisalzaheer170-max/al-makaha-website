@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="AL Makaha Sweet Bakers & General Store — fresh mithai, bakery items and daily groceries in Abadi Mirjana, Jhang. Order on WhatsApp.">
+<meta name="theme-color" content="#8f1d2c">
+<title>AL Makaha Sweet Bakers &amp; General Store | Jhang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700;800&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#241512;--muted:#74655f;--bg:#fbf7f1;--white:#fff;--red:#8f1d2c;--red-dark:#6f1421;--gold:#e0a526;--line:#eadfd2;--radius:20px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:Outfit,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.12}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{width:min(1180px,92%);margin:auto}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+header{position:sticky;top:0;z-index:20;background:#fbf7f1ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font:800 1.28rem Fraunces,serif;color:var(--red);line-height:1}
+.logo small{display:block;font:600 .65rem Outfit;color:var(--muted);letter-spacing:.25px;margin-top:5px}
+nav ul{display:flex;gap:27px;list-style:none;font-weight:600;color:var(--muted)}
+nav a:hover{color:var(--red)}
+.menu-btn{display:none;border:0;background:none;font-size:1.7rem;cursor:pointer;color:var(--red)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 23px;border-radius:999px;font:600 .98rem Outfit;border:0;cursor:pointer;transition:background .2s,transform .2s}
+.btn:hover{transform:translateY(-1px)}
+.primary{background:var(--red);color:white}.primary:hover{background:var(--red-dark)}
+.whatsapp{background:#20bd5a;color:white}.whatsapp:hover{background:#159447}
+.secondary{background:white;border:1px solid var(--line)}.secondary:hover{border-color:var(--red);color:var(--red)}
+.hero{padding:68px 0 58px}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:46px;align-items:center}
+.tag{display:inline-block;background:#f6e3c0;color:#7a4b00;padding:6px 14px;border-radius:999px;font-size:.85rem;font-weight:700;margin-bottom:18px}
+h1{font-size:clamp(2.45rem,5.4vw,4.15rem);letter-spacing:-1.5px;margin-bottom:18px}
+.hero-copy p{color:var(--muted);font-size:1.1rem;max-width:500px;margin-bottom:26px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-gallery{display:grid;grid-template-columns:1.15fr .85fr;grid-template-rows:1fr 1fr;gap:12px;min-height:390px}
+.hero-gallery img{height:100%;width:100%;object-fit:cover;border-radius:20px}
+.hero-gallery img:first-child{grid-row:span 2;border-radius:110px 110px 20px 20px}
+.strip{background:var(--red);color:white;padding:13px 0}
+.strip .wrap{display:flex;gap:9px 30px;justify-content:center;flex-wrap:wrap;text-align:center}
+.strip span{font-size:.94rem}
+section{padding:74px 0}
+.section-head{max-width:620px;margin-bottom:30px}
+.section-head h2{font-size:clamp(2rem,4vw,2.8rem);margin-bottom:8px}
+.section-head p{color:var(--muted)}
+.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.category{min-height:235px;border-radius:var(--radius);overflow:hidden;position:relative;color:white;display:flex;align-items:flex-end;padding:25px;background:#553328}
+.category img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.category:hover img{transform:scale(1.05)}
+.category:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 20%,rgba(31,16,13,.85))}
+.category-copy{position:relative;z-index:1}
+.category h3{font-size:1.62rem;margin-bottom:5px}
+.category p{font-size:.92rem;opacity:.94}
+#products{padding-top:24px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:24px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:white;color:var(--muted);border-radius:999px;padding:9px 16px;font:500 .9rem Outfit;cursor:pointer}
+.tab.active{background:var(--ink);color:white;border-color:var(--ink)}
+.search{min-width:230px;max-width:100%;padding:11px 16px;border:1px solid var(--line);border-radius:999px;background:white;font:inherit}
+.product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.product{background:white;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;min-width:0;transition:box-shadow .2s,transform .2s}
+.product:hover{box-shadow:0 15px 34px -22px #24151288;transform:translateY(-2px)}
+.product-image{width:100%;aspect-ratio:1/1;background:#f3ebe0;overflow:hidden}
+.product-image img{width:100%;height:100%;object-fit:cover}
+.product-info{padding:15px;display:flex;flex-direction:column;flex:1}
+.product h3{font:600 1rem Outfit;margin-bottom:6px}
+.price{color:var(--red);font-weight:700}
+.unit{font-size:.82rem;color:var(--muted);margin-bottom:13px}
+.product .btn{margin-top:auto;padding:9px 12px;font-size:.88rem}
+.photo-label{font-size:.72rem;color:var(--muted);margin-top:8px}
+
+.photo-gallery{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:15px}
+.photo-card{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden;min-width:0}
+.photo-card a{display:block;aspect-ratio:1/1;background:#f3ebe0;overflow:hidden}
+.photo-card img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.photo-card a:hover img{transform:scale(1.05)}
+.photo-card figcaption{padding:10px 12px;font-size:.85rem;font-weight:600;line-height:1.35}
+.photo-note{color:var(--muted);font-size:.85rem;margin-top:16px}
+
+.note{font-size:.85rem;color:var(--muted);margin-top:20px}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:28px;background:white;border:1px solid var(--line);border-radius:15px}
+.banner{background:var(--red);color:white;border-radius:28px;padding:42px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.banner h2{font-size:clamp(1.8rem,3.5vw,2.4rem);margin-bottom:8px}
+.banner p{max-width:620px;opacity:.92}
+.gold-btn{background:var(--gold);color:var(--ink)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.about-grid h2{font-size:2.55rem;margin-bottom:14px}
+.about-grid p{color:var(--muted);margin-bottom:13px}
+.about-picture{border-radius:24px;overflow:hidden;aspect-ratio:4/3}
+.about-picture img{width:100%;height:100%;object-fit:cover}
+.values{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:18px}
+.value{background:white;border:1px solid var(--line);border-radius:16px;padding:18px}
+.value b{display:block;color:var(--red);font:700 1.1rem Fraunces;margin-bottom:3px}
+.value span{color:var(--muted);font-size:.9rem}
+.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px}
+.contact-grid h2{font-size:2.5rem;margin-bottom:10px}
+.contact-grid>div>p{color:var(--muted);margin-bottom:22px}
+.contact-list{list-style:none}
+.contact-list li{display:flex;gap:13px;margin-bottom:16px;align-items:flex-start}
+.contact-icon{width:40px;height:40px;border-radius:50%;background:#f6e3c0;display:grid;place-items:center;flex:none}
+.contact-list b{display:block;font-size:.83rem;color:var(--muted);font-weight:500}
+.contact-list a:hover{color:var(--red)}
+form{background:white;border:1px solid var(--line);border-radius:20px;padding:27px}
+.field{margin-bottom:14px}
+label{display:block;font-weight:600;font-size:.9rem;margin-bottom:6px}
+input,textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:11px;font:inherit;background:var(--bg)}
+input:focus,textarea:focus{outline:none;border-color:var(--red)}
+textarea{min-height:110px;resize:vertical}
+.credits{background:#f2e9dd;padding:18px 0;font-size:.8rem;color:var(--muted)}
+.credits details{max-width:1180px;width:92%;margin:auto}
+.credits summary{cursor:pointer;font-weight:600;color:var(--red)}
+.credits a{text-decoration:underline;text-underline-offset:2px}
+footer{background:var(--ink);color:#d9c9c2;text-align:center;padding:34px 0;font-size:.9rem}
+footer b{display:block;color:white;font:700 1.25rem Fraunces;margin-bottom:6px}
+.floating-wa{position:fixed;right:18px;bottom:18px;z-index:15;background:#20bd5a;color:white;width:57px;height:57px;border-radius:50%;display:grid;place-items:center;font-size:1.6rem;box-shadow:0 8px 24px #0003}
+@media(max-width:950px){.hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}.hero-gallery{max-width:600px;min-height:340px}.product-grid{grid-template-columns:repeat(3,1fr)}.photo-gallery{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:700px){.photo-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.menu-btn{display:block}nav ul{display:none;position:absolute;top:74px;left:0;right:0;background:var(--bg);padding:10px 4%;border-bottom:1px solid var(--line);flex-direction:column;gap:0}nav ul.open{display:flex}nav li a{display:block;padding:12px 0}.categories{grid-template-columns:1fr}.category{min-height:190px}.product-grid{grid-template-columns:repeat(2,1fr);gap:11px}.product-info{padding:12px}.product h3{font-size:.94rem}.banner{padding:30px 22px}section{padding:55px 0}.hero{padding:48px 0}.hero-gallery{min-height:290px}.search{width:100%}.strip .wrap{gap:5px 16px}}
+@media(max-width:390px){.product-grid{grid-template-columns:1fr}.product-image{aspect-ratio:1.2/1}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="logo" href="#home">AL Makaha<small>Sweet Bakers &amp; General Store</small></a>
+<nav aria-label="Main navigation"><ul id="menu"><li><a href="#home">Home</a></li><li><a href="#products">Products</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+<button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+</div></header>
+<main>
+<section class="hero" id="home"><div class="wrap hero-grid">
+<div class="hero-copy">
+<span class="tag">Fresh every day in Jhang</span>
+<h1>Sweet moments and everyday essentials, all in one place.</h1>
+<p>Enjoy fresh mithai, bakery favourites, snacks and daily household groceries from your neighbourhood store. Browse the products and send your order directly on WhatsApp.</p>
+<div class="actions"><a class="btn primary" href="#products">Explore products</a><a class="btn whatsapp" data-wa="Assalam o Alaikum, I want to place an order." href="#">Order on WhatsApp</a></div>
+</div>
+<div class="hero-gallery" aria-label="Product photos">
+<img src="./images/mithai-gift-box.jpg" alt="Assorted mithai gift selection" fetchpriority="high">
+<img src="./images/birthday-cake.jpg" alt="Chocolate birthday cake" fetchpriority="high">
+<img src="./images/samosa.jpg" alt="Fresh samosas" loading="lazy">
+</div>
+</div></section>
+<div class="strip"><div class="wrap"><span>Open daily 8:00 AM – 11:00 PM</span><span>Call 0345-6945219</span><span>Chak 219, Abadi Mirjana, Jhang</span></div></div>
+
+<section><div class="wrap">
+<div class="section-head"><h2>Three shops in one</h2><p>Something delicious for your table, and useful things for your home.</p></div>
+<div class="categories">
+<a class="category" href="#products" data-category="sweets"><img src="./images/mithai-gift-box.jpg" alt="" loading="lazy"><div class="category-copy"><h3>Sweets &amp; Mithai</h3><p>Gulab jamun, barfi, jalebi, ladoo and more.</p></div></a>
+<a class="category" href="#products" data-category="bakery"><img src="./images/birthday-cake.jpg" alt="" loading="lazy"><div class="category-copy"><h3>Bakery</h3><p>Cakes, bread, cookies, rusk and savoury snacks.</p></div></a>
+<a class="category" href="#products" data-category="grocery"><img src="./images/dry-fruits.jpg" alt="" loading="lazy"><div class="category-copy"><h3>General Store</h3><p>Grocery staples, drinks and household needs.</p></div></a>
+</div>
+</div></section>
+
+<section id="products"><div class="wrap">
+<div class="section-head"><h2>Our products</h2><p>Choose a category or search for a product. Tap Order on WhatsApp to send us your request.</p></div>
+<div class="toolbar">
+<div class="tabs" id="tabs" aria-label="Filter products">
+<button class="tab active" data-c="all" type="button">All</button>
+<button class="tab" data-c="sweets" type="button">Sweets</button>
+<button class="tab" data-c="bakery" type="button">Bakery</button>
+<button class="tab" data-c="grocery" type="button">Grocery</button>
+<button class="tab" data-c="snacks" type="button">Snacks &amp; Drinks</button>
+<button class="tab" data-c="home" type="button">Household</button>
+</div>
+<input class="search" id="search" type="search" placeholder="Search products..." aria-label="Search products">
+</div>
+<div class="product-grid" id="productGrid"></div>
+<p class="note">Prices change ho sakti hain. Aaj ke rates confirm karne ke liye call ya WhatsApp karein.</p>
+</div></section>
+
+
+<section style="padding:20px 0 65px"><div class="wrap"><div class="banner">
+<div><h2>Special orders for Eid, weddings and parties</h2><p>Ask us about custom cakes, mithai gift boxes and bulk orders. For large or customised orders, please contact us in advance.</p></div>
+<a class="btn gold-btn" data-wa="Assalam o Alaikum, I want to place a special order." href="#">Place a special order</a>
+</div></div></section>
+
+<section id="about" style="padding-top:20px"><div class="wrap about-grid">
+<div><h2>About AL Makaha</h2>
+<p>AL Makaha Sweet Bakers &amp; General Store serves Abadi Mirjana and nearby areas with sweets, bakery items, snacks and everyday grocery essentials.</p>
+<p>We aim to make shopping easy: browse the available products, contact the shop by phone or WhatsApp, or visit us at Chak No. 219, Abadi Mirjana, Faisalabad Road, Jhang.</p>
+<div class="values">
+<div class="value"><b>Fresh favourites</b><span>Sweets and bakery selection</span></div>
+<div class="value"><b>Daily essentials</b><span>Groceries and household items</span></div>
+</div></div>
+<div class="about-picture"><img src="./images/mithai-gift-box.jpg" alt="Assorted traditional sweets arranged in gift boxes" loading="lazy"></div>
+</div></section>
+
+<section id="contact"><div class="wrap contact-grid">
+<div><h2>Visit or contact us</h2><p>Have a question or want to place an order? Message us or visit the shop.</p>
+<ul class="contact-list">
+<li><span class="contact-icon">📍</span><div><b>Address</b><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Abadi+Mirjana+Chak+219+Faisalabad+Road+Jhang">Chak No. 219, Abadi Mirjana, Faisalabad Road, Jhang</a></div></li>
+<li><span class="contact-icon">📞</span><div><b>Phone</b><a href="tel:+923456945219">0345-6945219</a></div></li>
+<li><span class="contact-icon">💬</span><div><b>WhatsApp</b><a data-wa="Assalam o Alaikum" href="#">0345-6945219</a></div></li>
+<li><span class="contact-icon">✉️</span><div><b>Email</b><a href="mailto:mahrhn9@gmail.com">mahrhn9@gmail.com</a></div></li>
+<li><span class="contact-icon">🕘</span><div><b>Opening hours</b>Daily, 8:00 AM – 11:00 PM</div></li>
+</ul></div>
+<form id="contactForm">
+<div class="field"><label for="name">Name</label><input id="name" required placeholder="Your name"></div>
+<div class="field"><label for="phone">Phone</label><input id="phone" type="tel" required placeholder="03XX XXXXXXX"></div>
+<div class="field"><label for="message">Message or order details</label><textarea id="message" required placeholder="Tell us what you need"></textarea></div>
+<button class="btn whatsapp" type="submit">Send on WhatsApp</button>
+</form>
+</div></section>
+</main>
+
+
+<footer><div class="wrap"><b>AL Makaha Sweet Bakers &amp; General Store</b>Chak No. 219, Abadi Mirjana, Faisalabad Road, Jhang<br>© <span id="year"></span> AL Makaha. All rights reserved.</div></footer>
+<a class="floating-wa" data-wa="Assalam o Alaikum, I want to place an order." href="#" aria-label="Order on WhatsApp">💬</a>
+
+<script>
+"use strict";
+const EMBEDDED_PHOTOS={"pdf-page-01.jpg":"./images/gulab-jamun.jpg","pdf-page-02.jpg":"./images/rasgulla.jpg","pdf-page-03.jpg":"./images/kaju-barfi.jpg","pdf-page-04.jpg":"./images/milk-barfi.jpg","pdf-page-05.jpg":"./images/jalebi.jpg","pdf-page-06.jpg":"./images/motichoor-ladoo.jpg","pdf-page-07.jpg":"./images/gajar-halwa.jpg","pdf-page-08.jpg":"./images/sohan-halwa.jpg","pdf-page-09.jpg":"./images/patisa.jpg","pdf-page-10.jpg":"./images/mithai-gift-box.jpg","pdf-page-11.jpg":"./images/fresh-bread.jpg","pdf-page-12.jpg":"./images/birthday-cake.jpg","pdf-page-13.jpg":"./images/cupcakes.jpg","pdf-page-14.jpg":"./images/chocolate-cookies.jpg","pdf-page-15.jpg":"./images/naan-khatai.jpg","pdf-page-16.jpg":"./images/rusk.jpg","pdf-page-17.jpg":"./images/doughnut.jpg","pdf-page-18.jpg":"./images/samosa.jpg","pdf-page-19.jpg":"./images/pizza.jpg","pdf-page-20.jpg":"./images/burger.jpg","pdf-page-21.jpg":"./images/basmati-rice.jpg","pdf-page-22.jpg":"./images/wheat-flour-atta.jpg","pdf-page-23.jpg":"./images/cooking-oil.jpg","pdf-page-24.jpg":"./images/sugar.jpg","pdf-page-25.jpg":"./images/tea-chai-patti.jpg","pdf-page-26.jpg":"./images/daal-pulses.jpg","pdf-page-27.jpg":"./images/dry-fruits.jpg","pdf-page-28.jpg":"./images/eggs.jpg","pdf-page-29.jpg":"./images/fresh-milk.jpg","pdf-page-30.jpg":"./images/yogurt-dahi.jpg","pdf-page-31.jpg":"./images/chips.jpg","pdf-page-32.jpg":"./images/fruit-juice.jpg","pdf-page-33.jpg":"./images/mineral-water.jpg","pdf-page-34.jpg":"./images/ice-cream.jpg","pdf-page-35.jpg":"./images/washing-powder.jpg","pdf-page-36.jpg":"./images/bath-soap.jpg","pdf-page-37.jpg":"./images/toothbrush.jpg","pdf-page-38.jpg":"./images/shampoo.jpg","pdf-page-39.jpg":"./images/tissue-box.jpg"};
+const WHATSAPP="923456945219";
+
+const products=[
+["Gulab Jamun","Rs 1,400","per kg","sweets",EMBEDDED_PHOTOS["pdf-page-01.jpg"]],
+["Rasgulla","Rs 1,300","per kg","sweets",EMBEDDED_PHOTOS["pdf-page-02.jpg"]],
+["Kaju Barfi","Rs 2,800","per kg","sweets",EMBEDDED_PHOTOS["pdf-page-03.jpg"]],
+["Milk Barfi","Rs 1,600","per kg","sweets",EMBEDDED_PHOTOS["pdf-page-04.jpg"]],
+["Jalebi","Rs 1,200","per kg","sweets",EMBEDDED_PHOTOS["pdf-page-05.jpg"]],
+["Motichoor Ladoo","Rs 1,500","per kg","sweets",EMBEDDED_PHOTOS["pdf-page-06.jpg"]],
+["Gajar Halwa","Rs 1,600","per kg","sweets",EMBEDDED_PHOTOS["pdf-page-07.jpg"]],
+["Sohan Halwa","Rs 2,200","per kg","sweets",EMBEDDED_PHOTOS["pdf-page-08.jpg"]],
+["Patisa","Rs 1,400","per kg","sweets",EMBEDDED_PHOTOS["pdf-page-09.jpg"]],
+["Mithai Gift Box","From Rs 1,500","per box","sweets",EMBEDDED_PHOTOS["pdf-page-10.jpg"]],
+
+["Fresh Bread","Rs 150","per pack","bakery",EMBEDDED_PHOTOS["pdf-page-11.jpg"]],
+["Birthday Cake","From Rs 1,800","per pound","bakery",EMBEDDED_PHOTOS["pdf-page-12.jpg"]],
+["Cupcakes","Rs 150","each","bakery",EMBEDDED_PHOTOS["pdf-page-13.jpg"]],
+["Chocolate Cookies","Rs 900","per kg","bakery",EMBEDDED_PHOTOS["pdf-page-14.jpg"]],
+["Naan Khatai","Rs 1,000","per kg","bakery",EMBEDDED_PHOTOS["pdf-page-15.jpg"]],
+["Rusk","Rs 450","per pack","bakery",EMBEDDED_PHOTOS["pdf-page-16.jpg"]],
+["Doughnut","Rs 160","each","bakery",EMBEDDED_PHOTOS["pdf-page-17.jpg"]],
+["Samosa","Rs 60","each","bakery",EMBEDDED_PHOTOS["pdf-page-18.jpg"]],
+["Pizza","Rs 900","each","bakery",EMBEDDED_PHOTOS["pdf-page-19.jpg"]],
+["Burger","Rs 200","each","bakery",EMBEDDED_PHOTOS["pdf-page-20.jpg"]],
+
+["Basmati Rice","Rs 380","per kg","grocery",EMBEDDED_PHOTOS["pdf-page-21.jpg"]],
+["Wheat Flour (Atta)","Rs 140","per kg","grocery",EMBEDDED_PHOTOS["pdf-page-22.jpg"]],
+["Cooking Oil","Rs 540","per litre","grocery",EMBEDDED_PHOTOS["pdf-page-23.jpg"]],
+["Sugar","Rs 150","per kg","grocery",EMBEDDED_PHOTOS["pdf-page-24.jpg"]],
+["Tea (Chai Patti)","Rs 1,100","per kg","grocery",EMBEDDED_PHOTOS["pdf-page-25.jpg"]],
+["Daal / Pulses","Rs 300","per kg","grocery",EMBEDDED_PHOTOS["pdf-page-26.jpg"]],
+["Dry Fruits","Rs 2,500","per kg","grocery",EMBEDDED_PHOTOS["pdf-page-27.jpg"]],
+["Eggs","Rs 380","per dozen","grocery",EMBEDDED_PHOTOS["pdf-page-28.jpg"]],
+["Fresh Milk","Rs 220","per litre","grocery",EMBEDDED_PHOTOS["pdf-page-29.jpg"]],
+["Yogurt (Dahi)","Rs 260","per kg","grocery",EMBEDDED_PHOTOS["pdf-page-30.jpg"]],
+
+["Chips","Rs 60","per pack","snacks",EMBEDDED_PHOTOS["pdf-page-31.jpg"]],
+["Fruit Juice","Rs 120","per box","snacks",EMBEDDED_PHOTOS["pdf-page-32.jpg"]],
+["Mineral Water","Rs 90","1.5 litre","snacks",EMBEDDED_PHOTOS["pdf-page-33.jpg"]],
+["Ice Cream","Rs 250","per cup","snacks",EMBEDDED_PHOTOS["pdf-page-34.jpg"]],
+
+["Washing Powder","Rs 450","per kg","home",EMBEDDED_PHOTOS["pdf-page-35.jpg"]],
+["Bath Soap","Rs 120","each","home",EMBEDDED_PHOTOS["pdf-page-36.jpg"]],
+["Toothbrush","Rs 150","each","home",EMBEDDED_PHOTOS["pdf-page-37.jpg"]],
+["Shampoo","Rs 350","per bottle","home",EMBEDDED_PHOTOS["pdf-page-38.jpg"]],
+["Tissue Box","Rs 180","per box","home",EMBEDDED_PHOTOS["pdf-page-39.jpg"]]
+];
+const wa=text=>`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
+document.querySelectorAll("[data-wa]").forEach(a=>{a.href=wa(a.dataset.wa);a.target="_blank";a.rel="noopener"});
+let activeCategory="all";
+const grid=document.getElementById("productGrid");
+const search=document.getElementById("search");
+function renderProducts(){
+  const term=search.value.trim().toLowerCase();
+  const shown=products.filter(p=>(activeCategory==="all"||p[3]===activeCategory)&&p[0].toLowerCase().includes(term));
+  if(!shown.length){grid.innerHTML='<p class="empty">No products found. Try another search or message us on WhatsApp.</p>';return;}
+  grid.innerHTML=shown.map(p=>{
+    const online=p[4].startsWith("http");
+    const imageSrc=p[4].replaceAll('"','&quot;');
+    const name=p[0].replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+    return `<article class="product"><div class="product-image"><img src="${imageSrc}" alt="${name}" loading="lazy" referrerpolicy="no-referrer"></div><div class="product-info"><h3>${name}</h3><div class="price">${p[1]}</div><div class="unit">${p[2]}</div><a class="btn secondary" target="_blank" rel="noopener" href="${wa("Assalam o Alaikum, I want to order: "+p[0])}">Order on WhatsApp</a>${online?'<span class="photo-label">Illustrative photo</span>':''}</div></article>`;
+  }).join("");
+}
+function setCategory(category){
+  activeCategory=category;
+  document.querySelectorAll(".tab").forEach(button=>button.classList.toggle("active",button.dataset.c===category));
+  renderProducts();
+}
+document.getElementById("tabs").addEventListener("click",event=>{const button=event.target.closest("button[data-c]");if(button)setCategory(button.dataset.c)});
+document.querySelectorAll("[data-category]").forEach(link=>link.addEventListener("click",()=>setCategory(link.dataset.category)));
+search.addEventListener("input",renderProducts);
+renderProducts();
+
+const menu=document.getElementById("menu");
+const menuButton=document.getElementById("menuBtn");
+menuButton.addEventListener("click",()=>{
+  const open=menu.classList.toggle("open");
+  menuButton.setAttribute("aria-expanded",String(open));
+});
+document.querySelectorAll("#menu a").forEach(link=>link.addEventListener("click",()=>{
+  menu.classList.remove("open");
+  menuButton.setAttribute("aria-expanded","false");
+}));
+document.getElementById("contactForm").addEventListener("submit",event=>{
+  event.preventDefault();
+  const text=`Name: ${document.getElementById("name").value}\nPhone: ${document.getElementById("phone").value}\n${document.getElementById("message").value}`;
+  window.open(wa(text),"_blank","noopener");
+});
+document.getElementById("year").textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
